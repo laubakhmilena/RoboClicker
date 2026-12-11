@@ -2,6 +2,18 @@
 
 ![Главное меню сборки RoboClicker в Chromium](docs/screenshots/start.webp)
 
+<details>
+<summary>Другие игровые экраны</summary>
+
+![Игровой экран и магазин улучшений](docs/screenshots/02-clicks-and-upgrades.webp)
+
+![Каталог скинов](docs/screenshots/03-skin-catalog.webp)
+
+![Статистика роботов](docs/screenshots/04-robot-statistics.webp)
+
+</details>
+
+
 ## Краткое описание
 
 Отдельная сборка браузерного кликера о развитии лаборатории и автоматических роботов.
