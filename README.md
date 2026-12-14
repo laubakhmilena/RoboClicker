@@ -14,11 +14,13 @@
 </details>
 
 
+## Быстрые ссылки
+
+[Запуск](#запуск) · [Проверки](#что-проверено-в-этой-версии) · [Все сборки](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md) · [Портфолио](https://github.com/laubakhmilena/laubakhmilena#readme)
+
 ## Работа над проектом
 
 В этой сборке стили игровой сцены вынесены в отдельный CSS-файл. При покупке улучшения игра проверяет баланс, увеличивает силу клика и сохраняет результат.
-
-[Все публичные версии и сборка с обновлённым дизайном](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md).
 
 ## Краткое описание
 
