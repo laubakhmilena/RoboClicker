@@ -1,9 +1,21 @@
-# RoboClicker
+# Робо Кликер 2.0
 
-![Главное меню сборки RoboClicker в Chromium](docs/screenshots/start.webp)
+**Инкрементальная игра · браузерная демоверсия**
+
+[Играть в браузере](https://laubakhmilena.github.io/RoboClicker/) · [Кейс](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/projects/clicker/README.md) · [Дизайн](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/projects/clicker/ECONOMY_DESIGN.md) · [Видео](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/projects/clicker/media/play.mp4) · [Запуск](#запуск) · [Портфолио](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/README.md)
+
+Я спроектировала переход от ручных нажатий к пассивному заработку и обновила оформление сцены и магазина. Это основная версия серии.
+
+![Игровой процесс на GitHub Pages](https://raw.githubusercontent.com/laubakhmilena/laubakhmilena/portfolio-design/projects/clicker/media/robot.jpg)
+
+## Игровое решение
+
+За 200 монет можно купить робота или дважды усилить клик. Первый вариант приносит монету в секунду, второй оставляет 18 монет и повышает базовую силу с 1 до 3. В модели сравниваю доход при разной частоте нажатий.
 
 <details>
-<summary>Другие игровые экраны</summary>
+<summary>Другие экраны исходной версии</summary>
+
+![Главное меню сборки RoboClicker в Chromium](docs/screenshots/start.webp)
 
 ![Игровой экран и магазин улучшений](docs/screenshots/02-clicks-and-upgrades.webp)
 
@@ -13,60 +25,25 @@
 
 </details>
 
-
-## Быстрые ссылки
-
-[Запуск](#запуск) · [Проверки](#что-проверено-в-этой-версии) · [Все сборки](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md) · [Портфолио](https://github.com/laubakhmilena/laubakhmilena#readme)
-
-## Работа над проектом
-
-В этой сборке обновила оформление сцены и каталогов. Интерфейс отделён от логики покупки: игра проверяет баланс, списывает монеты только при успешной покупке, увеличивает силу клика и сохраняет результат.
-
-## Краткое описание
-
-Отдельная рабочая сборка кликера: клики приносят валюту, которую можно тратить на улучшения и пассивный доход. Здесь показана версия исходников из этого репозитория. Архив с обновлённым дизайном указан отдельно в каталоге серии.
-
-## Игра и демоверсия
-
-Игра сейчас не опубликована. Исходники и инструкция для локального запуска есть в этом репозитории.
-
-## Основные возможности
-
-Улучшения, роботы, скины, временные и постоянные бусты, достижения, статистика и сохранение прогресса.
-
-## Игровые механики
-
-Нажимайте на робота для золота и инвестируйте его в силу клика и автоматический доход. Открывайте улучшения на новых уровнях.
-
 ## Управление
 
 Кликайте или касайтесь робота. Разделы, покупки и настройки открываются кнопками.
 
-## Технологии
+## Проверка 14 декабря 2026 года
 
-HTML, CSS, JS, браузерное хранилище и элементы аудио; SDK требует отдельной платформенной проверки.
+В демо Codex получил 97 монет за 36 нажатий, купил улучшение за 85, затем накопил на робота и проверил автоматическое начисление. Семь файлов ZIP совпадают с исходной версией 1f43c6b.
+
+[Проверки покупок](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/projects/clicker/CHECKS.md) · [Общий отчёт](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/projects/QA.md)
+
+[Таблица баланса](https://github.com/laubakhmilena/laubakhmilena/blob/portfolio-design/projects/clicker/BALANCE.xlsx) · [Предыдущая версия](https://github.com/laubakhmilena/Clicker2.0/tree/portfolio-design)
 
 ## Запуск
 
-Запустите `python -m http.server 8000` из корня проекта и откройте `http://localhost:8000`.
+В корне репозитория выполните `python -m http.server 8000` и откройте `http://localhost:8000/`. Для запуска без платформенного SDK используйте [ветку демоверсии](https://github.com/laubakhmilena/RoboClicker/tree/portfolio-demo). В ней прогресс хранится в браузере. Интеграции Яндекс Игр в демо отключены.
 
-## Структура проекта
+## Файлы проекта
 
 `index.html` — интерфейс; `style.css` и `scene.css` — оформление; `script.js` — игровой цикл; `store-assets/` — материалы.
-
-## Что проверено в этой версии
-
-Стартовый экран проверен в Chromium. Для [архива с новым оформлением](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/CHECKS.md) отдельно проверяли действия через игровой интерфейс: после покупки за 85 из накопленных 293 осталось 208 монет; после перезагрузки сохранились баланс 208 и сила клика 2.
-
-Это проверка конкретной сборки через интерфейс, а не прогон набора автотестов. [Автотесты Clicker 2.0](https://github.com/laubakhmilena/Clicker2.0/blob/main/Clicker2.0/QA-portfolio/README.md) относятся к версии из другого репозитория. Результаты нельзя переносить между версиями. Баланс всей игры, звук и площадка этой проверкой не подтверждены.
-
-## Статус разработки
-
-**Снята с публикации.** Публичной версии сейчас нет.
-
-## Планы развития
-
-Проверить баланс и сохранения, завершить бусты, доработать мобильный интерфейс и проверить платформенную интеграцию.
 
 ## Автор и лицензия
 
