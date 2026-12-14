@@ -16,7 +16,7 @@
 
 ## Быстрые ссылки
 
-[Запуск](#запуск) · [Проверки](#что-проверено-в-этой-версии) · [Все сборки](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md) · [Портфолио](https://github.com/laubakhmilena/laubakhmilena#readme)
+[Играть в браузере](https://laubakhmilena.github.io/RoboClicker/) · [Запуск](#запуск) · [Проверки](#что-проверено-в-этой-версии) · [Все сборки](https://github.com/laubakhmilena/laubakhmilena/blob/main/projects/clicker/README.md) · [Портфолио](https://github.com/laubakhmilena/laubakhmilena#readme)
 
 ## Работа над проектом
 
@@ -28,7 +28,7 @@
 
 ## Игра и демоверсия
 
-Игра сейчас не опубликована. Исходники и инструкция для локального запуска есть в этом репозитории.
+[Играть в браузере на GitHub Pages](https://laubakhmilena.github.io/RoboClicker/) — без регистрации и установки. Демо относится к рабочей версии RoboClicker и не является релизом в Яндекс Играх. Для локального запуска есть инструкция ниже.
 
 ## Основные возможности
 
