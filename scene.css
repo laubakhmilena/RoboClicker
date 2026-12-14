@@ -90,7 +90,7 @@ body.light_theme #menu .secondary-btn,body.auto #menu .secondary-btn { backgroun
 }
 @media (max-width:640px) {
  #game { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:44px 14px minmax(180px,1fr) auto auto 44px; gap:7px; padding:10px; }
- #game .game-topbar { grid-row:1; margin:0; width:100%; }
+ #game header.game-topbar { grid-row:1; margin:0; width:100%; }
  #game .level-row { grid-row:2; margin:0; width:100%; }
  #game .level-bar { height:12px; min-height:12px; }
  #game .game-arena { grid-row:3; gap:6px; align-self:stretch; }
@@ -167,3 +167,28 @@ body.light_theme #game .shop-panel__title,body.auto #game .shop-panel__title { c
 body.light_theme #game .price,body.auto #game .price { color:#66460b; }
 body.light_theme #game .level-text,body.auto #game .level-text { color:#f6efff; }
 @media (prefers-reduced-motion:reduce) { #game .floating-number { animation:none; } #game #click-object,#game #combo-indicator { transition:none; } }
+
+/* Size the robot from the space left after the HUD, store and navigation.
+   The host can resize the game frame when a banner or browser bar appears. */
+@media (max-width:640px) and (orientation:portrait), (max-width:480px) {
+ #game { height:100dvh; grid-template-rows:44px 14px minmax(0,1fr) auto auto 44px; padding:6px 10px; gap:5px; }
+ #game .stat-badge { height:44px; min-height:44px; }
+ #game .game-arena { container-type:size; gap:4px; padding-bottom:7px; }
+ #game #click-object { font-size:clamp(48px,calc((100cqh - 94px) / 1.15),128px); }
+ #game #back-menu-btn { height:44px; min-height:44px; padding:4px 10px; }
+}
+@media (max-width:480px) and (max-height:510px), (max-width:640px) and (orientation:portrait) and (max-height:510px) {
+ #game { grid-template-rows:36px 14px minmax(0,1fr) auto auto 40px; gap:4px; padding:4px 8px; }
+ #game .stat-badge { height:36px; min-height:36px; padding:4px 8px; }
+ #game .shop-panel { padding:4px; }
+ #game .upgrade-btn,#game .feature-btn { min-height:44px; padding:3px; }
+ #game #back-menu-btn { min-height:40px; height:40px; }
+ #game #combo-indicator { padding:3px 8px; font-size:12px; }
+ #game .scene-platform { height:24px; width:160px; }
+ #game #click-object { font-size:clamp(42px,calc((100cqh - 78px) / 1.15),112px); }
+}
+@media (max-width:480px) and (max-height:390px) {
+ #game .scene-platform { display:none; }
+ #game .game-arena { padding-bottom:0; }
+ #game #click-object { font-size:clamp(36px,calc((100cqh - 53px) / 1.15),88px); }
+}
