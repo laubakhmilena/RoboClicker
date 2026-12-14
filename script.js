@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const backBtn = document.getElementById('back-menu-btn'); // В меню
 	const rewardFreeBoostBtn = document.getElementById('reward-free-boost-btn');
 	const rewardRandomSkinBtn = document.getElementById('reward-random-skin-btn');
+	let offeredCoins = 0;
 	const rewardCoinsBonusBtn = document.getElementById('reward-coins-bonus-btn');
 
 	const aboutBtn = document.getElementById('about-btn'); // Об игре
@@ -252,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			'stats-btn': 'Статистика', 'skins-title': 'СКИНЫ', 'boosts-title': 'БУСТЫ', 'active-boosts': 'Активные бусты',
 			'achievements-title': 'ДОСТИЖЕНИЯ', 'stats-title': 'СТАТИСТИКА', 'theme-dark': 'Темная', 'theme-light': 'Светлая', 'theme-auto': 'Авто',
 			'reward-free-boost': 'Посмотреть рекламу и получить случайный буст', 'reward-random-skin': 'Посмотреть рекламу и открыть случайный скин',
-			'reward-coins-bonus': 'Посмотреть рекламу и получить монеты',
+			'reward-coins-bonus': 'Посмотреть рекламу и получить {amount} монет',
 		},
 		en: {
 			combo: 'Combo', 'combo-effect': 'to click reward (up to ×4)',
@@ -274,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			'stats-btn': 'Statistics', 'skins-title': 'SKINS', 'boosts-title': 'BOOSTS', 'active-boosts': 'Active boosts',
 			'achievements-title': 'ACHIEVEMENTS', 'stats-title': 'STATISTICS', 'theme-dark': 'Dark', 'theme-light': 'Light', 'theme-auto': 'Auto',
 			'reward-free-boost': 'Watch ad and get a random boost', 'reward-random-skin': 'Watch ad and unlock a random skin',
-			'reward-coins-bonus': 'Watch ad and get coins',
+			'reward-coins-bonus': 'Watch an ad for {amount} coins',
 		}
 	};
 
@@ -473,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		if (rewardFreeBoostBtn) rewardFreeBoostBtn.textContent = t('reward-free-boost');
 		if (rewardRandomSkinBtn) rewardRandomSkinBtn.textContent = t('reward-random-skin');
-		if (rewardCoinsBonusBtn) rewardCoinsBonusBtn.textContent = t('reward-coins-bonus');
+
 		if (languageSelect) languageSelect.value = currentLanguage;
 
 		renderSkinsGrid();
@@ -1759,7 +1760,7 @@ function showInterstitialAd(options = {}) {
 	}
 }
 
-	function grantRewardByType(rewardType) {
+	function grantRewardByType(rewardType, rewardCoins) {
 		if (rewardType === 'boost_free') {
 			const available = boosts.filter((boost) => canGrantRewardBoost(boost));
 			const targetBoost = available[Math.floor(Math.random() * available.length)] || null;
@@ -1776,7 +1777,6 @@ function showInterstitialAd(options = {}) {
 			}
 		}
 		if (rewardType === 'coins_bonus') {
-			const rewardCoins = Math.max(100, toInt(getEffectiveCoinsPerClick() * 100));
 			coins = toInt(coins + rewardCoins);
 			totalCoinsEarned = toInt(totalCoinsEarned + rewardCoins);
 		}
@@ -1796,6 +1796,8 @@ function showRewardedAd(rewardType) {
 	pauseGameplayContext({ reason: `reward:${rewardType}` });
 
 	let finished = false;
+	// Keep the offer stable even if a boost expires during playback.
+	const rewardCoins = offeredCoins;
 	let rewarded = false;
 	try {
 		ysdk.adv.showRewardedVideo({
@@ -1805,7 +1807,7 @@ function showRewardedAd(rewardType) {
 				onRewarded: () => {
 					if (finished || rewarded) return;
 					rewarded = true;
-					grantRewardByType(rewardType);
+					grantRewardByType(rewardType, rewardCoins);
 					updateUI?.();
 					renderBoostsUI?.();
 					renderSkinsGrid?.();
@@ -2254,6 +2256,11 @@ function getRarityLabel(rarity) {
 
 	function renderStatistics() {
 		if (!statsModal) return;
+
+		offeredCoins = Math.max(100, toInt(getEffectiveCoinsPerClick() * 100));
+		if (rewardCoinsBonusBtn) {
+			rewardCoinsBonusBtn.textContent = t('reward-coins-bonus', { amount: offeredCoins });
+		}
 
 		const levelRequiredClicks = requiredClicksForLevel(level);
 		const safeLevelClicks = Math.max(0, Math.floor(toFiniteNumber(levelClicks, 0)));
