@@ -271,15 +271,7 @@
 		</div>
 	</section>
 	<script src="script.js"></script>
-	<script>
-		if (location.protocol !== 'file:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
-			const sdkScript = document.createElement('script');
-			sdkScript.src = '/sdk.js';
-			sdkScript.async = true;
-			sdkScript.onload = () => window.initSDK();
-			document.head.appendChild(sdkScript);
-		}
-	</script>
+	<!-- Static demo uses the local SDK fallback. -->
 </body>
 
 </html>
